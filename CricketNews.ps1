@@ -1,40 +1,39 @@
-@echo off
 
-echo ==============================
-echo Hello Mahesh
-echo Jenkins is working successfully
-echo ==============================
+Write-Host "================================"
+Write-Host "Hello Mahesh"
+Write-Host "Jenkins is working successfully"
+Write-Host "================================"
 
-echo.
-echo Current User:
+Write-Host ""
+Write-Host "Current User:"
 whoami
 
-echo.
-echo Your Selected Name:
-echo Hello %YourName%
+Write-Host ""
+Write-Host "Your Selected Name:"
+Write-Host "Hello $env:YourName"
 
-echo.
-echo Are You Ready?
-echo %AreYouReady%
+Write-Host ""
+Write-Host "Are You Ready?"
+Write-Host $env:AreYouReady
 
-echo.
-echo Printing Multiple Names:
+Write-Host ""
+Write-Host "Printing Multiple Names:"
 
-powershell -NoProfile -Command "$env:GreetPeople -split '\r?\n' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Out-File -Encoding ascii '%TEMP%\jenkins_names.txt'"
+$names = $env:GreetPeople -split '\r?\n'
 
-for /f "usebackq delims=" %%A in ("%TEMP%\jenkins_names.txt") do (
-    echo Hello %%A
-)
+foreach ($name in $names) {
+    if ($name.Trim()) {
+        Write-Host "Hello $($name.Trim())"
+    }
+}
 
-del "%TEMP%\jenkins_names.txt"
+Write-Host ""
+Write-Host "Sleeping for 30 seconds"
 
-echo.
-echo Sleeping for 30 seconds
+Start-Sleep -Seconds 30
 
-powershell -NoProfile -Command "Start-Sleep -Seconds 30"
+Write-Host ""
+Write-Host "Woke up now"
 
-echo.
-echo Woke up now
-
-echo.
-echo Build Completed Successfully
+Write-Host ""
+Write-Host "Build Completed Successfully"
